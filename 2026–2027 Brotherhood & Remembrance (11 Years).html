@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وداعاً ٢٠٢٦ وأهلاً ٢٠٢٧ | ١١ سنة أخوة وذكرى يوسف محمد</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo, Amiri (for solemn prayer/covenant), Tajawal, and Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Cairo', 'Tajawal', 'sans-serif'],
+            quranic: ['Amiri', 'Cairo', 'serif'],
+            latin: ['Inter', 'sans-serif'],
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.72' },
+              '50%': { opacity: '1' },
+            },
+          },
+          animation: {
+            'float-slow': 'floatSlow 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.6s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.16);
+      --gold-border: rgba(234, 179, 8, 0.34);
+      --sky: #38bdf8;
+      --obsidian: #050814;
+      --navy-card: rgba(11, 18, 36, 0.76);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Inter', sans-serif;
+      background-color: var(--obsidian);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+    }
+
+    /* Full-bleed interactive canvas behind all content */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glassmorphism surface */
+    .glass-panel {
+      background: var(--navy-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-panel:hover {
+      transform: translateY(-2px);
+      border-color: rgba(234, 179, 8, 0.38);
+      box-shadow: 0 22px 48px -20px rgba(234, 179, 8, 0.25);
+    }
+
+    .memorial-panel {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.88), rgba(24, 24, 42, 0.82));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 24px 60px -24px rgba(251, 191, 36, 0.22);
+    }
+
+    .covenant-panel {
+      background: linear-gradient(135deg, rgba(234, 179, 8, 0.11), rgba(15, 23, 42, 0.88) 45%, rgba(56, 189, 248, 0.09));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(234, 179, 8, 0.42);
+    }
+
+    .gold-badge {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #facc15;
+    }
+
+    .gold-cta {
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      color: #070b14;
+      box-shadow: 0 12px 28px -10px rgba(234, 179, 8, 0.45);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-cta:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .gold-cta:active {
+      transform: scale(0.98);
+    }
+
+    /* Subtle custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050814;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(234, 179, 8, 0.5);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-amber-400/30 selection:text-amber-200">
+  <!-- Background Stars & Fireworks Canvas -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Non-destructive Toast Notification -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-5 start-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 px-5 py-3 rounded-2xl bg-slate-900/95 border border-amber-400/45 text-amber-200 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-xl text-center max-w-[92vw]"
+    aria-live="polite"
+  ></div>
+
+  <!-- Main Layout -->
+  <div class="relative z-10 min-h-screen flex flex-col">
+
+    <!-- Sticky Header (Read-only navigation, language switch, fireworks trigger) -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-2xl gold-cta flex items-center justify-center font-black text-base shadow-md">
+            11
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="hdr-title" class="font-extrabold text-sm sm:text-base tracking-tight text-white">
+                ١١ سنة أخوة • ٢٠١٦ – ٢٠٢٧
+              </span>
+              <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold gold-badge">
+                2026 → 2027
+              </span>
+            </div>
+            <p id="hdr-sub" class="text-xs text-slate-400">
+              ذكرى الغالي يوسف محمد • وعهد الشلة
+            </p>
+          </div>
+        </a>
+
+        <!-- Quick Anchor Navigation (Desktop/Tablet) -->
+        <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-300" aria-label="Sections">
+          <a href="#memorial-section" id="nav-memorial" class="hover:text-amber-400 transition">ذكرى يوسف محمد</a>
+          <a href="#story-2026-section" id="nav-story" class="hover:text-amber-400 transition">رحلة ٢٠٢٦</a>
+          <a href="#covenant-section" id="nav-covenant" class="hover:text-amber-400 transition">عهد الصحاب</a>
+          <a href="#squad-section" id="nav-squad" class="hover:text-amber-400 transition">الشلة والروح</a>
+          <a href="#journey-section" id="nav-journey" class="hover:text-amber-400 transition">١١ سنة مع بعض</a>
+        </nav>
+
+        <!-- View Controls: Bilingual Toggle + Fireworks Launch -->
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="lang-switch-btn"
+            class="px-3 py-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs sm:text-sm font-bold text-slate-100 transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🌐</span>
+            <span id="lang-switch-label">English</span>
+          </button>
+
+          <button
+            type="button"
+            id="launch-fireworks-btn"
+            class="px-3.5 py-2 rounded-2xl gold-cta text-xs sm:text-sm font-extrabold flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🎆</span>
+            <span id="fireworks-btn-label">ألعاب ٢٠٢٧</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+      <!-- 1. HERO & LIVE COUNTDOWN TO 2027 -->
+      <section class="text-center space-y-6 pt-2">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full gold-badge text-xs sm:text-sm font-bold animate-float-slow">
+          <span>✦ 2016 – 2027</span>
+          <span id="hero-badge-text">١١ سنة مع بعض • سنة عدّت بحلوها ومرها ومكملين</span>
+        </div>
+
+        <h1 id="hero-heading" class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight max-w-4xl mx-auto text-white">
+          وداعاً <span class="text-amber-400">٢٠٢٦</span> وأهلاً <span class="text-amber-400">٢٠٢٧</span>..<br class="hidden sm:inline" />
+          ١١ سنة وإحنا نفس العيلة
+        </h1>
+
+        <p id="hero-desc" class="text-sm sm:text-lg text-slate-300 max-w-3xl mx-auto leading-relaxed">
+          سنة ٢٠٢٦ عدّت علينا بحلوها ووحشها؛ فقدنا فيها ناس غالية علينا وعلى راسهم أخونا <strong class="text-amber-300">يوسف محمد</strong> في <strong class="text-amber-300">٢٢/٨/٢٠٢٦</strong>، وكسبنا ناس جديدة، والدنيا ماشية بينا واحنا ثابتين على بعض ومكملين ٢٠٢٧.
+        </p>
+
+        <!-- Live Countdown Card -->
+        <div class="glass-panel max-w-4xl mx-auto rounded-3xl p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+              <span id="countdown-title">العد التنازلي لدخول ١ يناير ٢٠٢٧ (00:00:00)</span>
+            </div>
+            <span id="countdown-bond-tag" class="text-xs px-3 py-1 rounded-full gold-badge font-bold">
+              ٢٠١٦ → ٢٠٢٧ • ١١ سنة
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5" dir="ltr">
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 sm:p-5">
+              <div id="cd-days" class="text-3xl sm:text-5xl font-black text-amber-400 tabular-nums">00</div>
+              <div id="cd-days-lbl" class="text-xs sm:text-sm uppercase tracking-wider text-slate-400 mt-1 font-semibold">Days</div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 sm:p-5">
+              <div id="cd-hours" class="text-3xl sm:text-5xl font-black text-white tabular-nums">00</div>
+              <div id="cd-hours-lbl" class="text-xs sm:text-sm uppercase tracking-wider text-slate-400 mt-1 font-semibold">Hours</div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 sm:p-5">
+              <div id="cd-mins" class="text-3xl sm:text-5xl font-black text-white tabular-nums">00</div>
+              <div id="cd-mins-lbl" class="text-xs sm:text-sm uppercase tracking-wider text-slate-400 mt-1 font-semibold">Minutes</div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 sm:p-5">
+              <div id="cd-secs" class="text-3xl sm:text-5xl font-black text-amber-400 tabular-nums">00</div>
+              <div id="cd-secs-lbl" class="text-xs sm:text-sm uppercase tracking-wider text-slate-400 mt-1 font-semibold">Seconds</div>
+            </div>
+          </div>
+
+          <div id="arrived-2027-banner" class="hidden mt-5 p-4 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs sm:text-sm font-bold">
+            <span id="arrived-2027-text">🎉 أهلاً ٢٠٢٧! ١١ سنة أخوة مكملين سوا، ودعواتنا دايماً ليوسف محمد بالرحمة والمغفرة.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DEDICATED MEMORIAL SECTION FOR يوسف محمد (PASSED AWAY 22/8/2026) -->
+      <section id="memorial-section" class="max-w-5xl mx-auto">
+        <div class="memorial-panel rounded-3xl p-6 sm:p-9 space-y-5 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span id="memorial-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-300 text-xs sm:text-sm font-bold">
+              <span>🕯️</span>
+              <span>في ذمة الله • فقيد الشلة الغالي</span>
+            </span>
+            <span class="px-3.5 py-1 rounded-full bg-slate-950/75 border border-slate-700/80 text-xs sm:text-sm font-extrabold text-amber-200" dir="ltr">
+              22 / 8 / 2026
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <h2 id="memorial-name" class="text-2xl sm:text-4xl font-black text-white">
+              يوسف محمد <span class="text-amber-400 font-bold text-lg sm:text-2xl">(رحمه الله وغفر له)</span>
+            </h2>
+            <p id="memorial-tribute" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              طبعاً قعدتنا وفرحتنا في نهاية ٢٠٢٦ وبداية ٢٠٢٧ ناقصة شخص غالي جداً على قلوبنا كلنا؛ أخونا <strong class="text-amber-300">يوسف محمد</strong> اللي رحل عننا يوم <strong class="text-amber-300">٢٢/٨/٢٠٢٦</strong>. مكانك محفوظ في قلوبنا وفي كل قعدة وفي كل ذكرى، ومهما عدّت السنين مش هننساك وهنفضل ندعيلك في كل وقت.
+            </p>
+          </div>
+
+          <!-- Prayer Box -->
+          <div class="rounded-2xl bg-slate-950/70 border border-amber-400/30 p-5 sm:p-6 text-center space-y-2">
+            <p id="memorial-dua" class="font-quranic text-xl sm:text-2xl text-amber-200 leading-loose">
+              «اللهم ارحم يوسف محمد واغفر له، واجعل قبره روضة من رياض الجنة، ونوّر مرقده، وآنس وحشته، واجمعنا به في جنات النعيم يا أرحم الراحمين»
+            </p>
+            <p id="memorial-dua-en" class="text-xs text-slate-400 font-latin">
+              May Allah have mercy on Youssef Mohamed (passed away 22/8/2026), forgive him, widen his grave with light, and reunite us with him in Jannat al-Firdaus.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. THE STORY OF 2026: SWEET & BITTER, LOSSES, NEW BONDS & MOVING ON -->
+      <section id="story-2026-section" class="space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <span id="story-badge" class="inline-block px-3.5 py-1 rounded-full gold-badge text-xs font-bold">
+            حكاية ٢٠٢٦ كما عشناها
+          </span>
+          <h2 id="story-heading" class="text-2xl sm:text-4xl font-black text-white">
+            سنة عدّت بحلوها ووحشها.. والدنيا ماشية واحنا مكملين
+          </h2>
+          <p id="story-sub" class="text-xs sm:text-base text-slate-400">
+            كل سنة وليها وشها؛ ٢٠٢٦ علمتنا قيمة اللي بنحبهم، ووجّعتنا بفراق غاليين، وفتحتلنا أبواب جديدة.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Card 1: Sweet & Bitter -->
+          <article class="glass-panel rounded-3xl p-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl gold-badge flex items-center justify-center text-2xl">⚖️</div>
+            <h3 id="story-c1-title" class="text-lg font-extrabold text-white">حلوها ووحشها</h3>
+            <p id="story-c1-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              عدّت علينا ٢٠٢٦ بأيام فرح وضحك وسهرات ما تتنسيش، وأيام تقيلة ومواقف اختبرت صبرنا، بس اللي فضّل ثابت هو وجودنا جنب بعض.
+            </p>
+          </article>
+
+          <!-- Card 2: Losing Dear Ones & Gaining New Bonds -->
+          <article class="glass-panel rounded-3xl p-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl gold-badge flex items-center justify-center text-2xl">🕊️</div>
+            <h3 id="story-c2-title" class="text-lg font-extrabold text-white">فقدنا غاليين وكسبنا ناس جديدة</h3>
+            <p id="story-c2-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              فقدنا فيها ناس غالية علينا وفي مقدمتهم يوسف محمد في ٢٢/٨/٢٠٢٦، وفي نفس الوقت كسبنا ناس جديدة طيبة دخلت حياتنا وزادتنا خير.
+            </p>
+          </article>
+
+          <!-- Card 3: Life Goes On & We Keep Going -->
+          <article class="glass-panel rounded-3xl p-6 space-y-3">
+            <div class="w-12 h-12 rounded-2xl gold-badge flex items-center justify-center text-2xl">🌅</div>
+            <h3 id="story-c3-title" class="text-lg font-extrabold text-white">الدنيا ماشية واحنا مكملين</h3>
+            <p id="story-c3-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              الدنيا ما بتقفش على حد، وبنستقبل ٢٠٢٧ بقلب راضي ودعوات صادقة للي راحوا، وإصرار إننا نكمل طريقنا وإيدينا في إيد بعض.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. THE UNBREAKABLE COVENANT ("عهد الصحاب") -->
+      <section id="covenant-section" class="max-w-5xl mx-auto">
+        <div class="covenant-panel rounded-3xl p-6 sm:p-10 text-center space-y-5">
+          <span id="covenant-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full gold-badge text-xs sm:text-sm font-extrabold">
+            <span>🤝</span>
+            <span>عهد بينا قدام ربنا وعند دخول ٢٠٢٧</span>
+          </span>
+
+          <h2 id="covenant-heading" class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
+            «مش هنفترق.. ولا حد يفرقنا غير الموت»
+          </h2>
+
+          <p id="covenant-body" class="font-quranic text-lg sm:text-2xl text-amber-100 max-w-3xl mx-auto leading-relaxed">
+            بنوعد بعض وإحنا داخلين على ٢٠٢٧ بعد ١١ سنة صحوبية وأخوة: مهما الدنيا لفت بينا، ومهما اختلفت الظروف والمشاغل، هنفضل سند لبعض، ومش هنسيب بعض أبدًا.. ولا يفرقنا غير الموت.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 text-xs font-extrabold text-amber-300">
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-950/70 border border-amber-400/30" id="cov-pill-1">١١ سنة أخوة (٢٠١٦ – ٢٠٢٧)</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-950/70 border border-amber-400/30" id="cov-pill-2">سند في الحلو والمر</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-slate-950/70 border border-amber-400/30" id="cov-pill-3">ولا يفرقنا غير الموت</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ALL 11 LIVING FRIENDS & CREW PERSONALITIES (الكداب، الدحيح، الفوتوغرافر، الغني، الحزين، المبتسم، المزاع) -->
+      <section id="squad-section" class="space-y-7">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div class="space-y-2">
+            <span id="squad-badge" class="inline-block px-3.5 py-1 rounded-full gold-badge text-xs font-bold">
+              أبطال الـ ١١ سنة • شلة ٢٠٢٧
+            </span>
+            <h2 id="squad-heading" class="text-2xl sm:text-4xl font-black text-white">
+              أصحابنا وروح الشلة اللي مفيش زيها
+            </h2>
+            <p id="squad-sub" class="text-xs sm:text-base text-slate-400 max-w-3xl">
+              كل واحد فينا ليه بصمة وضحكة ومكان؛ من الكداب والدحيح والفوتوغرافر والغني والحزين والمبتسم، لحد «المزاع» اللي عامل حس للشلة ربنا يخليه.
+            </p>
+          </div>
+        </div>
+
+        <!-- Iconic Crew Roles Strip -->
+        <div class="glass-panel rounded-3xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs sm:text-sm font-bold" id="roles-strip">
+            <!-- Populated cleanly via JS -->
+          </div>
+        </div>
+
+        <!-- 11 Living Friends Cards Grid (Strictly Read-Only, No Edit/Add/Delete Buttons) -->
+        <div id="friends-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </section>
+
+      <!-- 6. 11-YEAR JOURNEY MILESTONES (2016 – 2027) -->
+      <section id="journey-section" class="space-y-6">
+        <div class="text-center max-w-3xl mx-auto space-y-2">
+          <span id="journey-badge" class="inline-block px-3.5 py-1 rounded-full gold-badge text-xs font-bold">
+            ٢٠١٦ → ٢٠٢٧
+          </span>
+          <h2 id="journey-heading" class="text-2xl sm:text-4xl font-black text-white">
+            محطات ١١ سنة مع بعض
+          </h2>
+          <p id="journey-sub" class="text-xs sm:text-base text-slate-400">
+            من أول يوم جمعنا سنة ٢٠١٦ لحد استقبال ٢٠٢٧ وأحنا بنحفظ الذكريات وندعي للي سبقونا.
+          </p>
+        </div>
+
+        <div id="journey-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 py-7 px-4 text-center text-xs sm:text-sm text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span id="footer-left">١١ سنة أخوة (٢٠١٦ – ٢٠٢٧) • رحم الله يوسف محمد (٢٢/٨/٢٠٢٦)</span>
+        <span id="footer-right">مش هنفترق ولا حد يفرقنا غير الموت</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 11 YEARS OF BROTHERHOOD (2016–2027) & MEMORIAL FOR يوسف محمد (22/8/2026)
+     * Strictly read-only presentation: NO edit, add, delete, or customization
+     * controls that alter page content.
+     * =========================================================================
+     */
+
+    const CREW_ROLES = [
+      { emoji: '🎭', ar: 'الكداب (أبو الإفيهات والقصص)', en: 'The Tall-Tale Joker' },
+      { emoji: '📚', ar: 'الدحيح (موسوعة الشلة)', en: 'El-Daheeh (The Brain)' },
+      { emoji: '📷', ar: 'الفوتوغرافر (حافظ اللحظات)', en: 'The Photographer' },
+      { emoji: '💎', ar: 'الغني (كرم وهيبة القعدة)', en: 'The Generous One' },
+      { emoji: '🌧️', ar: 'الحزين (صاحب الإحساس العميق)', en: 'The Melancholic Soul' },
+      { emoji: '😄', ar: 'المبتسم (الضحكة اللي ما بتروحش)', en: 'The Constant Smiler' },
+      { emoji: '🔊', ar: 'المزاع (عامل حس للشلة ربنا يخليه)', en: 'The Lively Instigator (God bless him)' },
+    ];
+
+    const LIVING_FRIENDS = [
+      {
+        nameAr: 'أحمد حمادة',
+        nameEn: 'Ahmed Hamada',
+        vibeAr: 'سند الشلة وصاحب الكلمة والوقفة في كل وقت.',
+        vibeEn: 'A true pillar of the crew who always stands firm when it counts.',
+        tagAr: 'أخوة من ٢٠١٦',
+        tagEn: 'Brother Since 2016',
+        emoji: '🦁',
+      },
+      {
+        nameAr: 'أحمد سامح',
+        nameEn: 'Ahmed Sameh',
+        vibeAr: 'حضوره ليه طابع خاص وبيخلي القعدة ليها طعم تاني.',
+        tagAr: 'جدعنة وثبات',
+        tagEn: 'Loyalty & Presence',
+        emoji: '⚡',
+      },
+      {
+        nameAr: 'محمد أشرف',
+        nameEn: 'Mohamed Ashraf',
+        vibeAr: 'رأي موزون وقلب طيب ورفيق درب مكمل في ٢٠٢٧.',
+        tagAr: 'صاحب رأي وعِشرة',
+        tagEn: 'Steady Companion',
+        emoji: '🎯',
+      },
+      {
+        nameAr: 'كريم محمد',
+        nameEn: 'Karim Mohamed',
+        vibeAr: 'جدعنة وخفة دم ووفاء ثابت على مر الـ ١١ سنة.',
+        tagAr: 'وفاء وعِشرة',
+        tagEn: 'True Bond',
+        emoji: '🤝',
+      },
+      {
+        nameAr: 'محمد موسى',
+        nameEn: 'Mohamed Moussa',
+        vibeAr: 'مواقف رجولة وضحكة بتهون أي تعب في الدنيا.',
+        tagAr: 'سند ومواقف',
+        tagEn: 'Solid Support',
+        emoji: '🛡️',
+      },
+      {
+        nameAr: 'محمد هشام',
+        nameEn: 'Mohamed Hisham',
+        vibeAr: 'روح حلوة وقرب بيحسسك إن العيلة كاملة طول ما هو موجود.',
+        tagAr: 'روح الشلة',
+        tagEn: 'Crew Spirit',
+        emoji: '✨',
+      },
+      {
+        nameAr: 'محمد عمرو',
+        nameEn: 'Mohamed Amr',
+        vibeAr: 'صاحب حكايات وطاقة بتكمل لوحة الشلة في كل جمعة.',
+        tagAr: 'رفيق الدرب',
+        tagEn: 'Road Companion',
+        emoji: '🔥',
+      },
+      {
+        nameAr: 'أحمد جلال',
+        nameEn: 'Ahmed Galal',
+        vibeAr: 'هدوء ورصانة وموقف ثابت وقت الفرح والشدة.',
+        tagAr: 'أصالة وجدعنة',
+        tagEn: 'Authenticity',
+        emoji: '👑',
+      },
+      {
+        nameAr: 'يوسف فاضل',
+        nameEn: 'Youssef Fadel',
+        vibeAr: 'اسم غالي وعِشرة سنين طويلة مليانة مواقف وذكريات.',
+        tagAr: 'عِشرة ١١ سنة',
+        tagEn: '11-Year Bond',
+        emoji: '🌟',
+      },
+      {
+        nameAr: 'يوسف ربيع',
+        nameEn: 'Youssef Rabie',
+        vibeAr: 'ضحكة حاضرة وطموح مكمل معانا في ٢٠٢٧ وكل سنة جاية.',
+        tagAr: 'مكملين في ٢٠٢٧',
+        tagEn: 'Onward Into 2027',
+        emoji: '🚀',
+      },
+      {
+        nameAr: 'حسين حسن',
+        nameEn: 'Hussein Hassan',
+        vibeAr: 'أخ قريب للقلب ووجوده بيضيف بهجة وونس في أي مكان.',
+        tagAr: 'ونس وأخوة',
+        tagEn: 'Warm Brotherhood',
+        emoji: '🌙',
+      },
+    ];
+
+    const JOURNEY_MILESTONES = [
+      {
+        period: '2016',
+        titleAr: 'البداية وأول خطوة',
+        titleEn: 'Where It All Started',
+        descAr: 'سنة ٢٠١٦ اللي جمعتنا وكتبت أول سطر في حكاية صحوبية كبرت سنة ورا سنة.',
+        descEn: '2016—the year our paths came together and wrote chapter one of our brotherhood.',
+      },
+      {
+        period: '2018 – 2022',
+        titleAr: 'إفيهات ومواقف كبرنا فيها',
+        titleEn: 'Jokes, Trips & Growing Up',
+        descAr: 'بين الكداب والدحيح والفوتوغرافر والغني والحزين والمبتسم والمزاع.. اتكونت روح الشلة.',
+        descEn: 'From inside jokes to unforgettable hangouts, our crew’s unmistakable personality took shape.',
+      },
+      {
+        period: '22 / 8 / 2026',
+        titleAr: 'فراق يوسف محمد رحمه الله',
+        titleEn: 'Remembering Youssef Mohamed',
+        descAr: 'يوم تقيل في ٢٠٢٦ فقدنا فيه أخونا يوسف محمد؛ ربنا يرحمه ويغفر له ويجعل مثواه الجنة.',
+        descEn: 'A painful day in 2026 losing our dear brother Youssef Mohamed—may Allah grant him mercy and paradise.',
+      },
+      {
+        period: '2027',
+        titleAr: '١١ سنة وعهد لا ينكسر',
+        titleEn: '11 Years & Unbroken Oath',
+        descAr: 'داخلين ٢٠٢٧ بـ ١١ سنة أخوة؛ مكملين وراضيين بقضاء ربنا، ومش هيفرقنا غير الموت.',
+        descEn: 'Entering 2027 at 11 years strong—moving forward together with nothing separating us except death.',
+      },
+    ];
+
+    const TRANSLATIONS = {
+      ar: {
+        langBtn: 'English',
+        fireworksBtn: 'ألعاب ٢٠٢٧',
+        hdrTitle: '١١ سنة أخوة • ٢٠١٦ – ٢٠٢٧',
+        hdrSub: 'ذكرى الغالي يوسف محمد • وعهد الشلة',
+        navMemorial: 'ذكرى يوسف محمد',
+        navStory: 'رحلة ٢٠٢٦',
+        navCovenant: 'عهد الصحاب',
+        navSquad: 'الشلة والروح',
+        navJourney: '١١ سنة مع بعض',
+        heroBadge: '١١ سنة مع بعض • سنة عدّت بحلوها ومرها ومكملين',
+        heroHeadingHtml: 'وداعاً <span class="text-amber-400">٢٠٢٦</span> وأهلاً <span class="text-amber-400">٢٠٢٧</span>..<br class="hidden sm:inline" /> ١١ سنة وإحنا نفس العيلة',
+        heroDescHtml: 'سنة ٢٠٢٦ عدّت علينا بحلوها ووحشها؛ فقدنا فيها ناس غالية علينا وعلى راسهم أخونا <strong class="text-amber-300">يوسف محمد</strong> في <strong class="text-amber-300">٢٢/٨/٢٠٢٦</strong>، وكسبنا ناس جديدة، والدنيا ماشية بينا واحنا ثابتين على بعض ومكملين ٢٠٢٧.',
+        countdownTitle: 'العد التنازلي لدخول ١ يناير ٢٠٢٧ (00:00:00)',
+        countdownBondTag: '٢٠١٦ → ٢٠٢٧ • ١١ سنة',
+        days: 'أيام',
+        hours: 'ساعات',
+        minutes: 'دقائق',
+        seconds: 'ثواني',
+        arrived2027: '🎉 أهلاً ٢٠٢٧! ١١ سنة أخوة مكملين سوا، ودعواتنا دايماً ليوسف محمد بالرحمة والمغفرة.',
+        memorialBadge: '🕯️ في ذمة الله • فقيد الشلة الغالي',
+        memorialNameHtml: 'يوسف محمد <span class="text-amber-400 font-bold text-lg sm:text-2xl">(رحمه الله وغفر له)</span>',
+        memorialTributeHtml: 'طبعاً قعدتنا وفرحتنا في نهاية ٢٠٢٦ وبداية ٢٠٢٧ ناقصة شخص غالي جداً على قلوبنا كلنا؛ أخونا <strong class="text-amber-300">يوسف محمد</strong> اللي رحل عننا يوم <strong class="text-amber-300">٢٢/٨/٢٠٢٦</strong>. مكانك محفوظ في قلوبنا وفي كل قعدة وفي كل ذكرى، ومهما عدّت السنين مش هننساك وهنفضل ندعيلك في كل وقت.',
+        memorialDua: '«اللهم ارحم يوسف محمد واغفر له، واجعل قبره روضة من رياض الجنة، ونوّر مرقده، وآنس وحشته، واجمعنا به في جنات النعيم يا أرحم الراحمين»',
+        storyBadge: 'حكاية ٢٠٢٦ كما عشناها',
+        storyHeading: 'سنة عدّت بحلوها ووحشها.. والدنيا ماشية واحنا مكملين',
+        storySub: 'كل سنة وليها وشها؛ ٢٠٢٦ علمتنا قيمة اللي بنحبهم، ووجّعتنا بفراق غاليين، وفتحتلنا أبواب جديدة.',
+        storyC1Title: 'حلوها ووحشها',
+        storyC1Body: 'عدّت علينا ٢٠٢٦ بأيام فرح وضحك وسهرات ما تتنسيش، وأيام تقيلة ومواقف اختبرت صبرنا، بس اللي فضّل ثابت هو وجودنا جنب بعض.',
+        storyC2Title: 'فقدنا غاليين وكسبنا ناس جديدة',
+        storyC2Body: 'فقدنا فيها ناس غالية علينا وفي مقدمتهم يوسف محمد في ٢٢/٨/٢٠٢٦، وفي نفس الوقت كسبنا ناس جديدة طيبة دخلت حياتنا وزادتنا خير.',
+        storyC3Title: 'الدنيا ماشية واحنا مكملين',
+        storyC3Body: 'الدنيا ما بتقفش على حد، وبنستقبل ٢٠٢٧ بقلب راضي ودعوات صادقة للي راحوا، وإصرار إننا نكمل طريقنا وإيدينا في إيد بعض.',
+        covenantBadge: '🤝 عهد بينا قدام ربنا وعند دخول ٢٠٢٧',
+        covenantHeading: '«مش هنفترق.. ولا حد يفرقنا غير الموت»',
+        covenantBody: 'بنوعد بعض وإحنا داخلين على ٢٠٢٧ بعد ١١ سنة صحوبية وأخوة: مهما الدنيا لفت بينا، ومهما اختلفت الظروف والمشاغل، هنفضل سند لبعض، ومش هنسيب بعض أبدًا.. ولا يفرقنا غير الموت.',
+        covPill1: '١١ سنة أخوة (٢٠١٦ – ٢٠٢٧)',
+        covPill2: 'سند في الحلو والمر',
+        covPill3: 'ولا يفرقنا غير الموت',
+        squadBadge: 'أبطال الـ ١١ سنة • شلة ٢٠٢٧',
+        squadHeading: 'أصحابنا وروح الشلة اللي مفيش زيها',
+        squadSub: 'كل واحد فينا ليه بصمة وضحكة ومكان؛ من الكداب والدحيح والفوتوغرافر والغني والحزين والمبتسم، لحد «المزاع» اللي عامل حس للشلة ربنا يخليه.',
+        journeyBadge: '٢٠١٦ → ٢٠٢٧',
+        journeyHeading: 'محطات ١١ سنة مع بعض',
+        journeySub: 'من أول يوم جمعنا سنة ٢٠١٦ لحد استقبال ٢٠٢٧ وأحنا بنحفظ الذكريات وندعي للي سبقونا.',
+        footerLeft: '١١ سنة أخوة (٢٠١٦ – ٢٠٢٧) • رحم الله يوسف محمد (٢٢/٨/٢٠٢٦)',
+        footerRight: 'مش هنفترق ولا حد يفرقنا غير الموت',
+        toastFireworks: '✨ ألعاب ٢٠٢٧ — اللهم ارحم يوسف محمد واجمع شلتنا على الخير دائماً',
+      },
+      en: {
+        langBtn: 'العربية',
+        fireworksBtn: '2027 Fireworks',
+        hdrTitle: '11 Years Brotherhood • 2016–2027',
+        hdrSub: 'In Memory of Youssef Mohamed • Crew Covenant',
+        navMemorial: 'Youssef Mohamed',
+        navStory: '2026 Story',
+        navCovenant: 'Our Oath',
+        navSquad: 'The Crew',
+        navJourney: '11 Years',
+        heroBadge: '11 Years Together • Sweet & Bitter Moments, Still Moving Forward',
+        heroHeadingHtml: 'Goodbye <span class="text-amber-400">2026</span>, Hello <span class="text-amber-400">2027</span>..<br class="hidden sm:inline" /> 11 Years As One Family',
+        heroDescHtml: '2026 brought both joy and sorrow—we lost dear ones including our brother <strong class="text-amber-300">Youssef Mohamed</strong> on <strong class="text-amber-300">22/8/2026</strong>, gained new bonds, and keep moving into 2027 together.',
+        countdownTitle: 'Countdown to January 1, 2027 (00:00:00)',
+        countdownBondTag: '2016 → 2027 • 11 Years',
+        days: 'Days',
+        hours: 'Hours',
+        minutes: 'Minutes',
+        seconds: 'Seconds',
+        arrived2027: '🎉 Welcome 2027! 11 years of brotherhood strong, with prayers for Youssef Mohamed’s mercy and forgiveness.',
+        memorialBadge: '🕯️ In Allah’s Mercy • Beloved Departed Brother',
+        memorialNameHtml: 'Youssef Mohamed <span class="text-amber-400 font-bold text-lg sm:text-xl">(May Allah Have Mercy on Him)</span>',
+        memorialTributeHtml: 'Our gathering entering 2027 feels the absence of our dear brother <strong class="text-amber-300">Youssef Mohamed</strong>, who passed away on <strong class="text-amber-300">22/8/2026</strong>. His place stays forever in our hearts, gatherings, and prayers.',
+        memorialDua: '“O Allah, have mercy on Youssef Mohamed and forgive him, make his grave a garden of Paradise, fill it with light, comfort his loneliness, and reunite us with him in Jannat al-Firdaus.”',
+        storyBadge: 'The Story of 2026',
+        storyHeading: 'Sweet & Bitter Days—Life Moves On and We Keep Going',
+        storySub: '2026 tested us with painful losses and blessed us with meaningful moments and new friendships.',
+        storyC1Title: 'Sweet & Bitter',
+        storyC1Body: '2026 held unforgettable laughs alongside heavy days, yet standing shoulder to shoulder kept us grounded.',
+        storyC2Title: 'Losses & New Bonds',
+        storyC2Body: 'We mourned beloved people—above all Youssef Mohamed on 22/8/2026—while also welcoming new good people into our lives.',
+        storyC3Title: 'Moving Forward Together',
+        storyC3Body: 'Life keeps turning; we step into 2027 with gratitude, prayers for those who passed, and our hands locked together.',
+        covenantBadge: '🤝 Our Oath Entering 2027',
+        covenantHeading: '“We Will Never Drift Apart—Nothing Separates Us Except Death”',
+        covenantBody: 'After 11 years of brotherhood entering 2027, we vow to stand by each other through every season and change—nothing separates us except death.',
+        covPill1: '11 Years Brotherhood (2016–2027)',
+        covPill2: 'Through Highs & Lows',
+        covPill3: 'Separated Only by Death',
+        squadBadge: '11-Year Crew • 2027 Squad',
+        squadHeading: 'Our Brothers & The Spirit of the Crew',
+        squadSub: 'Every friend brings a spark—from the joker, the brain, the photographer, the generous one, the melancholic soul, and the smiler to the lively troublemaker who gives the crew its pulse.',
+        journeyBadge: '2016 → 2027',
+        journeyHeading: '11 Years Together Milestones',
+        journeySub: 'From 2016 to welcoming 2027—honoring shared memories and praying for our departed brother.',
+        footerLeft: '11 Years Brotherhood (2016–2027) • Remembering Youssef Mohamed (22/8/2026)',
+        footerRight: 'Nothing separates us except death',
+        toastFireworks: '✨ 2027 Fireworks — May Allah have mercy on Youssef Mohamed and keep our brotherhood strong',
+      },
+    };
+
+    let currentLang = 'ar';
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-2');
+      }, 2800);
+    }
+
+    function renderRolesStrip() {
+      const strip = document.getElementById('roles-strip');
+      if (!strip) return;
+      const isAr = currentLang === 'ar';
+      strip.innerHTML = CREW_ROLES.map(
+        (r) => `
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-slate-950/75 border border-slate-800/90 text-slate-200">
+          <span>${r.emoji}</span>
+          <span>${escapeHtml(isAr ? r.ar : r.en)}</span>
+        </span>
+      `
+      ).join('');
+    }
+
+    function renderFriendsGrid() {
+      const grid = document.getElementById('friends-grid');
+      if (!grid) return;
+      const isAr = currentLang === 'ar';
+
+      grid.innerHTML = LIVING_FRIENDS.map((fr) => {
+        const name = isAr ? fr.nameAr : fr.nameEn;
+        const vibe = isAr ? fr.vibeAr : fr.vibeEn;
+        const tag = isAr ? fr.tagAr : fr.tagEn;
+
+        return `
+          <article class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl gold-badge flex items-center justify-center text-2xl shrink-0">
+                    ${fr.emoji}
+                  </div>
+                  <h3 class="text-lg font-extrabold text-white">${escapeHtml(name)}</h3>
+                </div>
+                <span class="text-[11px] px-2.5 py-1 rounded-full bg-slate-950/80 border border-slate-800 text-amber-300 font-bold">
+                  ${escapeHtml(tag)}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                ${escapeHtml(vibe)}
+              </p>
+            </div>
+            <div class="pt-3 border-t border-slate-800/75 flex items-center justify-between text-[11px] font-bold text-slate-400">
+              <span>${isAr ? 'شلة ٢٠١٦ – ٢٠٢٧' : 'Crew 2016–2027'}</span>
+              <span class="text-amber-400/90">2027</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderJourneyGrid() {
+      const grid = document.getElementById('journey-grid');
+      if (!grid) return;
+      const isAr = currentLang === 'ar';
+
+      grid.innerHTML = JOURNEY_MILESTONES.map((m) => {
+        const title = isAr ? m.titleAr : m.titleEn;
+        const desc = isAr ? m.descAr : m.descEn;
+        return `
+          <article class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <span class="inline-block px-3 py-1 rounded-full gold-badge text-xs font-black" dir="ltr">
+                ${escapeHtml(m.period)}
+              </span>
+              <h3 class="text-lg font-extrabold text-white">${escapeHtml(title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(desc)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const isAr = lang === 'ar';
+      const t = TRANSLATIONS[lang];
+
+      document.documentElement.lang = isAr ? 'ar' : 'en';
+      document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      const setHtml = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = val;
+      };
+
+      setText('lang-switch-label', t.langBtn);
+      setText('fireworks-btn-label', t.fireworksBtn);
+      setText('hdr-title', t.hdrTitle);
+      setText('hdr-sub', t.hdrSub);
+
+      setText('nav-memorial', t.navMemorial);
+      setText('nav-story', t.navStory);
+      setText('nav-covenant', t.navCovenant);
+      setText('nav-squad', t.navSquad);
+      setText('nav-journey', t.navJourney);
+
+      setText('hero-badge-text', t.heroBadge);
+      setHtml('hero-heading', t.heroHeadingHtml);
+      setHtml('hero-desc', t.heroDescHtml);
+
+      setText('countdown-title', t.countdownTitle);
+      setText('countdown-bond-tag', t.countdownBondTag);
+      setText('cd-days-lbl', t.days);
+      setText('cd-hours-lbl', t.hours);
+      setText('cd-mins-lbl', t.minutes);
+      setText('cd-secs-lbl', t.seconds);
+      setText('arrived-2027-text', t.arrived2027);
+
+      setText('memorial-badge', t.memorialBadge);
+      setHtml('memorial-name', t.memorialNameHtml);
+      setHtml('memorial-tribute', t.memorialTributeHtml);
+      setText('memorial-dua', t.memorialDua);
+
+      setText('story-badge', t.storyBadge);
+      setText('story-heading', t.storyHeading);
+      setText('story-sub', t.storySub);
+      setText('story-c1-title', t.storyC1Title);
+      setText('story-c1-body', t.storyC1Body);
+      setText('story-c2-title', t.storyC2Title);
+      setText('story-c2-body', t.storyC2Body);
+      setText('story-c3-title', t.storyC3Title);
+      setText('story-c3-body', t.storyC3Body);
+
+      setText('covenant-badge', t.covenantBadge);
+      setText('covenant-heading', t.covenantHeading);
+      setText('covenant-body', t.covenantBody);
+      setText('cov-pill-1', t.covPill1);
+      setText('cov-pill-2', t.covPill2);
+      setText('cov-pill-3', t.covPill3);
+
+      setText('squad-badge', t.squadBadge);
+      setText('squad-heading', t.squadHeading);
+      setText('squad-sub', t.squadSub);
+
+      setText('journey-badge', t.journeyBadge);
+      setText('journey-heading', t.journeyHeading);
+      setText('journey-sub', t.journeySub);
+
+      setText('footer-left', t.footerLeft);
+      setText('footer-right', t.footerRight);
+
+      renderRolesStrip();
+      renderFriendsGrid();
+      renderJourneyGrid();
+    }
+
+    // --- LIVE COUNTDOWN TO JAN 1, 2027 (00:00:00) ---
+    const TARGET_2027 = new Date('2027-01-01T00:00:00').getTime();
+
+    function updateCountdown() {
+      const diff = TARGET_2027 - Date.now();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      const bannerEl = document.getElementById('arrived-2027-banner');
+
+      if (diff <= 0) {
+        if (daysEl) daysEl.textContent = '00';
+        if (hoursEl) hoursEl.textContent = '00';
+        if (minsEl) minsEl.textContent = '00';
+        if (secsEl) secsEl.textContent = '00';
+        if (bannerEl) bannerEl.classList.remove('hidden');
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      if (daysEl) daysEl.textContent = String(d).padStart(2, '0');
+      if (hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
+      if (minsEl) minsEl.textContent = String(m).padStart(2, '0');
+      if (secsEl) secsEl.textContent = String(s).padStart(2, '0');
+      if (bannerEl) bannerEl.classList.add('hidden');
+    }
+
+    // --- CANVAS STARS & FIREWORKS ---
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    const PALETTE = ['#facc15', '#fbbf24', '#38bdf8', '#fde68a', '#e2e8f0'];
+
+    let stars = [];
+    let rockets = [];
+    let sparks = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const starCount = Math.min(110, Math.floor((w * h) / 14000));
+      stars = Array.from({ length: starCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.5 + 0.4,
+        alpha: Math.random() * 0.65 + 0.2,
+        delta: (Math.random() - 0.5) * 0.015,
+      }));
+    }
+
+    function launchRocket(targetX, targetY) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const startX = w * (0.2 + Math.random() * 0.6);
+      const startY = h + 8;
+      const destX = typeof targetX === 'number' ? targetX : w * (0.15 + Math.random() * 0.7);
+      const destY = typeof targetY === 'number' ? targetY : h * (0.14 + Math.random() * 0.36);
+      const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+
+      rockets.push({
+        x: startX,
+        y: startY,
+        vx: (destX - startX) / 34,
+        vy: (destY - startY) / 34,
+        life: 34,
+        color,
+      });
+    }
+
+    function burstAt(x, y, color) {
+      const count = 38;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+        const speed = Math.random() * 3.8 + 1.2;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.016 + 0.013,
+          size: Math.random() * 2.2 + 1.1,
+          color: color || PALETTE[i % PALETTE.length],
+        });
+      }
+    }
+
+    function launchFireworksSalvo() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          launchRocket(w * (0.2 + Math.random() * 0.6), h * (0.15 + Math.random() * 0.32));
+        }, i * 170);
+      }
+    }
+
+    function loopCanvas() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const st of stars) {
+        st.alpha += st.delta;
+        if (st.alpha < 0.15 || st.alpha > 0.85) st.delta *= -1;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(226, 232, 240, ${st.alpha})`;
+        ctx.fill();
+      }
+
+      if (Math.random() < 0.01) {
+        launchRocket();
+      }
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rk = rockets[i];
+        rk.x += rk.vx;
+        rk.y += rk.vy;
+        rk.life--;
+
+        ctx.beginPath();
+        ctx.arc(rk.x, rk.y, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = rk.color;
+        ctx.fill();
+
+        if (rk.life <= 0) {
+          burstAt(rk.x, rk.y, rk.color);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.05;
+        sp.vx *= 0.985;
+        sp.alpha -= sp.decay;
+
+        if (sp.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, sp.alpha);
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        ctx.fillStyle = sp.color;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(loopCanvas);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyLanguage('ar');
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      document.getElementById('lang-switch-btn').addEventListener('click', () => {
+        applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+
+      document.getElementById('launch-fireworks-btn').addEventListener('click', () => {
+        launchFireworksSalvo();
+        showToast(TRANSLATIONS[currentLang].toastFireworks);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('a, button')) return;
+        burstAt(e.clientX, e.clientY, PALETTE[Math.floor(Math.random() * PALETTE.length)]);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      loopCanvas();
+      launchFireworksSalvo();
+    });
+  </script>
+</body>
+</html>
